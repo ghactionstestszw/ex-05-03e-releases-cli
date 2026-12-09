@@ -1,0 +1,16 @@
+name: On release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TAG: ${{ github.event.release.tag_name }}
+          ACTOR: ${{ github.actor }}
+        run: echo "Release $TAG published by $ACTOR"
